@@ -1,0 +1,151 @@
+{
+  "name": "two-subnets",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "clab",
+        "bridge": "br-35a2d6c8a08b",
+        "ipv4-subnet": "172.20.20.0/24",
+        "ipv4-gw": "172.20.20.1",
+        "ipv6-subnet": "3fff:172:20:20::/64",
+        "ipv6-gw": "3fff:172:20:20::1",
+        "external-access": true,
+        "ipam": {
+          "provider": "containerlab"
+        }
+      }
+    }
+  },
+  "ssh-pub-keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII/v9JyyGNw5SncjWVRYLLaq/1cYw95Qta12dnKeRBkt"],
+  "nodes": {
+    "pc1": {
+      "index": "0",
+      "shortname": "pc1",
+      "longname": "clab-two-subnets-pc1",
+      "fqdn": "pc1.two-subnets.io",
+      "group": "",
+      "labdir": "/home/saul/homelab/labs/02-router/clab-two-subnets/pc1",
+      "kind": "linux",
+      "image": "alpine:latest",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.2",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::2",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-35a2d6c8a08b",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/saul/homelab/labs/02-router/clab-two-subnets/pc1",
+        "clab-node-longname": "clab-two-subnets-pc1",
+        "clab-node-name": "pc1",
+        "clab-node-type": "",
+        "clab-owner": "saul",
+        "clab-topo-file": "/home/saul/homelab/labs/02-router/two-subnets.clab.yml",
+        "containerlab": "two-subnets"
+      },
+      "port-bindings": [
+      ]
+    },
+    "pc2": {
+      "index": "1",
+      "shortname": "pc2",
+      "longname": "clab-two-subnets-pc2",
+      "fqdn": "pc2.two-subnets.io",
+      "group": "",
+      "labdir": "/home/saul/homelab/labs/02-router/clab-two-subnets/pc2",
+      "kind": "linux",
+      "image": "alpine:latest",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.3",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::3",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-35a2d6c8a08b",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/saul/homelab/labs/02-router/clab-two-subnets/pc2",
+        "clab-node-longname": "clab-two-subnets-pc2",
+        "clab-node-name": "pc2",
+        "clab-node-type": "",
+        "clab-owner": "saul",
+        "clab-topo-file": "/home/saul/homelab/labs/02-router/two-subnets.clab.yml",
+        "containerlab": "two-subnets"
+      },
+      "port-bindings": [
+      ]
+    },
+    "r1": {
+      "index": "2",
+      "shortname": "r1",
+      "longname": "clab-two-subnets-r1",
+      "fqdn": "r1.two-subnets.io",
+      "group": "",
+      "labdir": "/home/saul/homelab/labs/02-router/clab-two-subnets/r1",
+      "kind": "linux",
+      "image": "alpine:latest",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.4",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::4",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-35a2d6c8a08b",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/saul/homelab/labs/02-router/clab-two-subnets/r1",
+        "clab-node-longname": "clab-two-subnets-r1",
+        "clab-node-name": "r1",
+        "clab-node-type": "",
+        "clab-owner": "saul",
+        "clab-topo-file": "/home/saul/homelab/labs/02-router/two-subnets.clab.yml",
+        "containerlab": "two-subnets"
+      },
+      "port-bindings": [
+      ]
+    }
+  },
+  "links": [
+    {
+      "endpoints": {
+        "a": {
+          "node": "pc1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:cb:7a:60",
+          "peer": "z"
+        },
+        "z": {
+          "node": "r1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:aa:52:3d",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "pc2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:b1:9d:0f",
+          "peer": "z"
+        },
+        "z": {
+          "node": "r1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:4c:87:0a",
+          "peer": "a"
+        }
+      }
+    }
+  ]
+}
