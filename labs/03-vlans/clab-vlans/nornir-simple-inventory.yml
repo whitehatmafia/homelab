@@ -1,0 +1,21 @@
+---
+pc1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.4
+pc2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.5
+pc3:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.2
+sw1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.3
