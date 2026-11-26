@@ -1,0 +1,104 @@
+{
+  "name": "two-hosts",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "clab",
+        "bridge": "br-ef358d4ef8be",
+        "ipv4-subnet": "172.20.20.0/24",
+        "ipv4-gw": "172.20.20.1",
+        "ipv6-subnet": "3fff:172:20:20::/64",
+        "ipv6-gw": "3fff:172:20:20::1",
+        "external-access": true,
+        "ipam": {
+          "provider": "containerlab"
+        }
+      }
+    }
+  },
+  "ssh-pub-keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII/v9JyyGNw5SncjWVRYLLaq/1cYw95Qta12dnKeRBkt"],
+  "nodes": {
+    "pc1": {
+      "index": "0",
+      "shortname": "pc1",
+      "longname": "clab-two-hosts-pc1",
+      "fqdn": "pc1.two-hosts.io",
+      "group": "",
+      "labdir": "/home/saul/homelab/labs/01-two-hosts/clab-two-hosts/pc1",
+      "kind": "linux",
+      "image": "alpine:latest",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.3",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::3",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-ef358d4ef8be",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/saul/homelab/labs/01-two-hosts/clab-two-hosts/pc1",
+        "clab-node-longname": "clab-two-hosts-pc1",
+        "clab-node-name": "pc1",
+        "clab-node-type": "",
+        "clab-owner": "saul",
+        "clab-topo-file": "/home/saul/homelab/labs/01-two-hosts/two-hosts.clab.yml",
+        "containerlab": "two-hosts"
+      },
+      "port-bindings": [
+      ]
+    },
+    "pc2": {
+      "index": "1",
+      "shortname": "pc2",
+      "longname": "clab-two-hosts-pc2",
+      "fqdn": "pc2.two-hosts.io",
+      "group": "",
+      "labdir": "/home/saul/homelab/labs/01-two-hosts/clab-two-hosts/pc2",
+      "kind": "linux",
+      "image": "alpine:latest",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.2",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::2",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-ef358d4ef8be",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/saul/homelab/labs/01-two-hosts/clab-two-hosts/pc2",
+        "clab-node-longname": "clab-two-hosts-pc2",
+        "clab-node-name": "pc2",
+        "clab-node-type": "",
+        "clab-owner": "saul",
+        "clab-topo-file": "/home/saul/homelab/labs/01-two-hosts/two-hosts.clab.yml",
+        "containerlab": "two-hosts"
+      },
+      "port-bindings": [
+      ]
+    }
+  },
+  "links": [
+    {
+      "endpoints": {
+        "a": {
+          "node": "pc1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:c6:95:ee",
+          "peer": "z"
+        },
+        "z": {
+          "node": "pc2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:d1:df:5f",
+          "peer": "a"
+        }
+      }
+    }
+  ]
+}
