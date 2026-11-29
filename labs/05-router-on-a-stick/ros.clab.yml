@@ -1,0 +1,55 @@
+name: ros
+
+topology:
+  nodes:
+    pc1:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - apk add --no-cache iproute2
+        - ip addr add 192.168.10.10/24 dev eth1
+        - ip link set eth1 up
+        - ip route replace default via 192.168.10.1
+
+    pc2:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - apk add --no-cache iproute2
+        - ip addr add 192.168.20.20/24 dev eth1
+        - ip link set eth1 up
+        - ip route replace default via 192.168.20.1
+
+    sw1:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - apk add --no-cache iproute2
+        - ip link add br0 type bridge vlan_filtering 1
+        - ip link set br0 up
+        - ip link set eth1 master br0
+        - ip link set eth2 master br0
+        - ip link set eth3 master br0
+        - bridge vlan add dev eth1 vid 10 pvid untagged
+        - bridge vlan add dev eth2 vid 20 pvid untagged
+        - bridge vlan add dev eth3 vid 10
+        - bridge vlan add dev eth3 vid 20
+
+    r1:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - apk add --no-cache iproute2 tcpdump
+        - sysctl -w net.ipv4.ip_forward=1
+        - ip link set eth1 up
+        - ip link add link eth1 name eth1.10 type vlan id 10
+        - ip link add link eth1 name eth1.20 type vlan id 20
+        - ip addr add 192.168.10.1/24 dev eth1.10
+        - ip addr add 192.168.20.1/24 dev eth1.20
+        - ip link set eth1.10 up
+        - ip link set eth1.20 up
+
+  links:
+    - endpoints: ["pc1:eth1", "sw1:eth1"]
+    - endpoints: ["pc2:eth1", "sw1:eth2"]
+    - endpoints: ["sw1:eth3", "r1:eth1"]

@@ -1,0 +1,198 @@
+{
+  "name": "ros",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "clab",
+        "bridge": "br-1406d0e4754c",
+        "ipv4-subnet": "172.20.20.0/24",
+        "ipv4-gw": "172.20.20.1",
+        "ipv6-subnet": "3fff:172:20:20::/64",
+        "ipv6-gw": "3fff:172:20:20::1",
+        "external-access": true,
+        "ipam": {
+          "provider": "containerlab"
+        }
+      }
+    }
+  },
+  "ssh-pub-keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII/v9JyyGNw5SncjWVRYLLaq/1cYw95Qta12dnKeRBkt"],
+  "nodes": {
+    "pc1": {
+      "index": "0",
+      "shortname": "pc1",
+      "longname": "clab-ros-pc1",
+      "fqdn": "pc1.ros.io",
+      "group": "",
+      "labdir": "/home/saul/homelab/labs/05-router-on-a-stick/clab-ros/pc1",
+      "kind": "linux",
+      "image": "alpine:latest",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.6",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::6",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-1406d0e4754c",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/saul/homelab/labs/05-router-on-a-stick/clab-ros/pc1",
+        "clab-node-longname": "clab-ros-pc1",
+        "clab-node-name": "pc1",
+        "clab-node-type": "",
+        "clab-owner": "saul",
+        "clab-topo-file": "/home/saul/homelab/labs/05-router-on-a-stick/ros.clab.yml",
+        "containerlab": "ros"
+      },
+      "port-bindings": [
+      ]
+    },
+    "pc2": {
+      "index": "1",
+      "shortname": "pc2",
+      "longname": "clab-ros-pc2",
+      "fqdn": "pc2.ros.io",
+      "group": "",
+      "labdir": "/home/saul/homelab/labs/05-router-on-a-stick/clab-ros/pc2",
+      "kind": "linux",
+      "image": "alpine:latest",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.7",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::7",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-1406d0e4754c",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/saul/homelab/labs/05-router-on-a-stick/clab-ros/pc2",
+        "clab-node-longname": "clab-ros-pc2",
+        "clab-node-name": "pc2",
+        "clab-node-type": "",
+        "clab-owner": "saul",
+        "clab-topo-file": "/home/saul/homelab/labs/05-router-on-a-stick/ros.clab.yml",
+        "containerlab": "ros"
+      },
+      "port-bindings": [
+      ]
+    },
+    "r1": {
+      "index": "2",
+      "shortname": "r1",
+      "longname": "clab-ros-r1",
+      "fqdn": "r1.ros.io",
+      "group": "",
+      "labdir": "/home/saul/homelab/labs/05-router-on-a-stick/clab-ros/r1",
+      "kind": "linux",
+      "image": "alpine:latest",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.8",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::8",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-1406d0e4754c",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/saul/homelab/labs/05-router-on-a-stick/clab-ros/r1",
+        "clab-node-longname": "clab-ros-r1",
+        "clab-node-name": "r1",
+        "clab-node-type": "",
+        "clab-owner": "saul",
+        "clab-topo-file": "/home/saul/homelab/labs/05-router-on-a-stick/ros.clab.yml",
+        "containerlab": "ros"
+      },
+      "port-bindings": [
+      ]
+    },
+    "sw1": {
+      "index": "3",
+      "shortname": "sw1",
+      "longname": "clab-ros-sw1",
+      "fqdn": "sw1.ros.io",
+      "group": "",
+      "labdir": "/home/saul/homelab/labs/05-router-on-a-stick/clab-ros/sw1",
+      "kind": "linux",
+      "image": "alpine:latest",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.9",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::9",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-1406d0e4754c",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/saul/homelab/labs/05-router-on-a-stick/clab-ros/sw1",
+        "clab-node-longname": "clab-ros-sw1",
+        "clab-node-name": "sw1",
+        "clab-node-type": "",
+        "clab-owner": "saul",
+        "clab-topo-file": "/home/saul/homelab/labs/05-router-on-a-stick/ros.clab.yml",
+        "containerlab": "ros"
+      },
+      "port-bindings": [
+      ]
+    }
+  },
+  "links": [
+    {
+      "endpoints": {
+        "a": {
+          "node": "pc1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:51:a4:36",
+          "peer": "z"
+        },
+        "z": {
+          "node": "sw1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:ba:ef:fd",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "pc2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:fd:90:4e",
+          "peer": "z"
+        },
+        "z": {
+          "node": "sw1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:c3:64:36",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "sw1",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:08:4f:aa",
+          "peer": "z"
+        },
+        "z": {
+          "node": "r1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:47:c2:cd",
+          "peer": "a"
+        }
+      }
+    }
+  ]
+}
